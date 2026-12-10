@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHANIX DIGITAL — Solusi Produk Digital Praktis & Kreatif</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        phanix: {
+                            50: '#f5f7ff',
+                            100: '#ebf0fe',
+                            200: '#dae3fd',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            purple: '#8b5cf6',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(79, 70, 229, 0.08)',
+                        'card': '0 4px 20px -2px rgba(15, 23, 42, 0.05)',
+                        'glow': '0 10px 30px -5px rgba(99, 102, 241, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-indigo-600 selection:text-white">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- 1. STICKY NAVIGATION BAR -->
+    <header class="sticky top-0 z-40 w-full bg-white/85 backdrop-blur-md border-b border-slate-200/80 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20 gap-4">
+                
+                <!-- Brand Logo -->
+                <a href="#beranda" class="flex items-center gap-2.5 shrink-0 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 flex items-center justify-center text-white shadow-glow group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                            <polyline points="2 17 12 22 22 17"></polyline>
+                            <polyline points="2 12 12 17 22 12"></polyline>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-extrabold text-lg md:text-xl tracking-tight text-slate-900 leading-none">
+                            PHANIX <span class="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">DIGITAL</span>
+                        </span>
+                        <span class="text-[10px] font-medium text-slate-400 tracking-wider uppercase mt-0.5 hidden sm:block">Creative Digital Store</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
+                    <a href="#beranda" class="hover:text-indigo-600 transition-colors">Beranda</a>
+                    <a href="#katalog" class="hover:text-indigo-600 transition-colors">Katalog Produk</a>
+                    <a href="#katalog" onclick="setCategory('Jasa Digital')" class="hover:text-indigo-600 transition-colors">Jasa Digital</a>
+                    <a href="#keunggulan" class="hover:text-indigo-600 transition-colors">Keunggulan</a>
+                    <a href="#faq" class="hover:text-indigo-600 transition-colors">FAQ</a>
+                </nav>
+
+                <!-- Search Bar & Cart Action -->
+                <div class="flex items-center gap-2.5 sm:gap-3 flex-1 lg:flex-initial justify-end">
+                    <!-- Search Input -->
+                    <div class="relative w-full max-w-[200px] sm:max-w-xs">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        <input 
+                            type="text" 
+                            id="nav-search"
+                            placeholder="Cari template, planner..." 
+                            class="w-full pl-9 pr-4 py-2 text-sm bg-slate-100/90 border border-transparent focus:border-indigo-400 focus:bg-white rounded-full outline-none transition-all placeholder:text-slate-400"
+                        >
+                    </div>
+
+                    <!-- Cart Drawer Button -->
+                    <button 
+                        onclick="toggleCart(true)" 
+                        class="relative p-2.5 rounded-full bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-600 transition-colors shrink-0"
+                        aria-label="Keranjang Belanja"
+                    >
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span id="cart-badge" class="absolute -top-1 -right-1 min-w-[20px] h-5 px-1.5 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 text-white text-[11px] font-bold flex items-center justify-center shadow-sm transition-transform">
+                            0
+                        </span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button 
+                        onclick="toggleMobileMenu()" 
+                        class="lg:hidden p-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors"
+                        aria-label="Menu"
+                    >
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-2">
+            <a href="#beranda" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600">Beranda</a>
+            <a href="#katalog" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600">Katalog Produk</a>
+            <a href="#katalog" onclick="setCategory('Jasa Digital'); toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600">Jasa Digital</a>
+            <a href="#keunggulan" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600">Keunggulan</a>
+            <a href="#faq" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600">FAQ</a>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION (Soft Blue-Purple Mesh Gradient) -->
+    <section id="beranda" class="relative overflow-hidden bg-gradient-to-br from-blue-50 via-indigo-50/70 to-purple-50 pt-10 pb-16 md:pt-16 md:pb-24 border-b border-slate-200/60">
+        <!-- Decorative Mesh Blobs -->
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-blue-300/25 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-1/3 -right-24 w-96 h-96 bg-purple-300/25 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-1/3 w-80 h-80 bg-indigo-200/30 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                
+                <!-- Hero Left Content -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-indigo-100 shadow-sm text-xs font-semibold text-indigo-700 mb-6">
+                        <span class="w-2 h-2 rounded-full bg-indigo-600 animate-pulse"></span>
+                        <span>Produk Digital Instan & Jasa Kreatif Profesional</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-[52px] text-slate-900 tracking-tight leading-[1.15] mb-5">
+                        PHANIX DIGITAL — <br class="hidden sm:inline">
+                        <span class="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">
+                            Solusi Produk & Jasa Digital Kreatif
+                        </span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                        Tingkatkan produktivitas kerja dan kualitas branding usahamu. Temukan koleksi <strong class="font-semibold text-slate-800">template Canva, kit desain grafis, planner produktivitas, hingga jasa pembuatan website UMKM & undangan digital</strong> siap pakai.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+                        <a href="#katalog" onclick="setCategory('Semua Produk')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold text-sm sm:text-base shadow-glow hover:shadow-lg hover:-translate-y-0.5 transition-all">
+                            <span>Mulai Sekarang</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#katalog" onclick="setCategory('Jasa Digital')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-semibold text-sm sm:text-base shadow-sm hover:border-indigo-300 transition-all">
+                            <i data-lucide="globe" class="w-4 h-4 text-purple-600"></i>
+                            <span>Lihat Jasa Website & Undangan</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust Metrics -->
+                    <div class="mt-10 pt-8 border-t border-slate-200/70 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">1.500+</p>
+                            <p class="text-xs text-slate-500 mt-0.5">Kreator & UMKM</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">4.9/5.0</p>
+                            <p class="text-xs text-slate-500 mt-0.5">Rating Kepuasan</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">100%</p>
+                            <p class="text-xs text-slate-500 mt-0.5">Akses Instan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Right Visual Mockup (Clean Product Showcase Card Stack) -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md">
+                        <!-- Main Floating Browser Preview Card -->
+                        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-soft border border-white/80 backdrop-blur-sm">
+                            <!-- Browser Top Bar -->
+                            <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-100">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                                </div>
+                                <div class="px-3 py-1 rounded-full bg-slate-100 text-[11px] font-medium text-slate-500 flex items-center gap-1.5">
+                                    <i data-lucide="lock" class="w-3 h-3 text-emerald-600"></i>
+                                    <span>phanixdigital.id</span>
+                                </div>
+                                <span class="text-[11px] font-bold text-indigo-600">v2.0</span>
+                            </div>
+
+                            <!-- Mini Bento Showcase inside Mockup -->
+                            <div class="grid grid-cols-2 gap-3">
+                                <!-- Canva Card -->
+                                <div class="rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 p-4 text-white flex flex-col justify-between h-36 shadow-sm">
+                                    <div class="flex items-center justify-between">
+                                        <span class="px-2 py-0.5 rounded-md bg-white/20 text-[10px] font-semibold backdrop-blur-sm">Canva Kit</span>
+                                        <i data-lucide="layout-template" class="w-4 h-4 opacity-90"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-display font-bold text-sm leading-snug">30+ Social Media Pack</p>
+                                        <p class="text-[11px] text-blue-100 mt-0.5">Siap Edit & Posting</p>
+                                    </div>
+                                </div>
+
+                                <!-- Planner Card -->
+                                <div class="rounded-2xl bg-gradient-to-br from-indigo-50 to-purple-100 border border-indigo-100 p-4 flex flex-col justify-between h-36">
+                                    <div class="flex items-center justify-between">
+                                        <span class="px-2 py-0.5 rounded-md bg-indigo-600/10 text-indigo-700 text-[10px] font-semibold">Notion + PDF</span>
+                                        <i data-lucide="calendar-check" class="w-4 h-4 text-indigo-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-display font-bold text-sm text-slate-900 leading-snug">Ultimate Daily Planner</p>
+                                        <p class="text-[11px] text-slate-500 mt-0.5">Atur Target Harian</p>
+                                    </div>
+                                </div>
+
+                                <!-- Full Width Bottom Banner inside Mockup -->
+                                <div class="col-span-2 rounded-2xl bg-slate-900 p-4 text-white flex items-center justify-between gap-3">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center shrink-0">
+                                            <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs font-bold">Jasa Website UMKM & Undangan Digital</p>
+                                            <p class="text-[11px] text-slate-400">Terima beres, responsif & siap bagikan</p>
+                                        </div>
+                                    </div>
+                                    <a href="#katalog" onclick="setCategory('Jasa Digital')" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold transition-colors shrink-0">
+                                        Cek Jasa
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Badge Top-Right -->
+                        <div class="hidden sm:flex items-center gap-2.5 bg-white px-4 py-2.5 rounded-2xl shadow-lg border border-slate-100 absolute -top-4 -right-4">
+                            <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-slate-900">Instant Download</p>
+                                <p class="text-[10px] text-slate-500">Link otomatis terkirim</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3 & 4. CATEGORY FILTER TABS & PRODUCT CATALOG GRID -->
+    <section id="katalog" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Katalog Pilihan</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mt-1">
+                    Produk Digital Siap Pakai
+                </h2>
+                <p class="text-sm text-slate-500 mt-1">Pilih kategori yang sesuai dengan kebutuhan kreatif maupun produktivitasmu.</p>
+            </div>
+
+            <!-- Sort & Result Count -->
+            <div class="flex items-center justify-between sm:justify-end gap-3">
+                <span id="product-count" class="text-xs font-medium text-slate-500">Menampilkan 8 produk & jasa</span>
+                <div class="relative">
+                    <select 
+                        id="sort-select" 
+                        onchange="renderProducts()"
+                        class="appearance-none bg-white border border-slate-200 hover:border-indigo-300 rounded-xl pl-3.5 pr-9 py-2 text-xs sm:text-sm font-medium text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500/20 cursor-pointer"
+                    >
+                        <option value="popular">Urutkan: Terpopuler</option>
+                        <option value="price-asc">Harga: Terendah</option>
+                        <option value="price-desc">Harga: Tertinggi</option>
+                        <option value="rating">Rating Tertinggi</option>
+                    </select>
+                    <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto pb-3 mb-8 no-scrollbar">
+            <button data-cat="Semua Produk" onclick="setCategory('Semua Produk')" class="cat-btn active px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-indigo-600 text-white shadow-sm">
+                Semua Produk
+            </button>
+            <button data-cat="Jasa Digital" onclick="setCategory('Jasa Digital')" class="cat-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-600 border border-slate-200 hover:border-indigo-300 hover:text-indigo-600">
+                Jasa Digital
+            </button>
+            <button data-cat="Template Canva" onclick="setCategory('Template Canva')" class="cat-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-600 border border-slate-200 hover:border-indigo-300 hover:text-indigo-600">
+                Template Canva
+            </button>
+            <button data-cat="Desain Grafis" onclick="setCategory('Desain Grafis')" class="cat-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-600 border border-slate-200 hover:border-indigo-300 hover:text-indigo-600">
+                Desain Grafis
+            </button>
+            <button data-cat="Planner Produktivitas" onclick="setCategory('Planner Produktivitas')" class="cat-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-600 border border-slate-200 hover:border-indigo-300 hover:text-indigo-600">
+                Planner Produktivitas
+            </button>
+            <button data-cat="CV & Karir" onclick="setCategory('CV & Karir')" class="cat-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-600 border border-slate-200 hover:border-indigo-300 hover:text-indigo-600">
+                CV & Karir
+            </button>
+        </div>
+
+        <!-- Product Catalog Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-7">
+            <!-- Products injected dynamically via JS -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-200/80">
+            <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="search-x" class="w-7 h-7"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900">Produk tidak ditemukan</h3>
+            <p class="text-sm text-slate-500 max-w-md mx-auto mt-1 mb-5">Coba gunakan kata kunci pencarian lain atau pilih kategori "Semua Produk".</p>
+            <button onclick="resetFilters()" class="px-5 py-2.5 rounded-full bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors">
+                Reset Filter
+            </button>
+        </div>
+    </section>
+
+    <!-- 7A. VALUE PROPOSITION SECTION: MENGAPA PHANIX DIGITAL? -->
+    <section id="keunggulan" class="py-16 md:py-24 bg-white border-y border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 md:mb-16">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Keunggulan Kami</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl text-slate-900 mt-2">
+                    Mengapa Phanix Digital?
+                </h2>
+                <p class="text-sm sm:text-base text-slate-600 mt-3">
+                    Dirancang khusus agar siapa pun bisa menghasilkan karya visual profesional dan mengelola jadwal harian dengan lebih terstruktur.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                <!-- Card 1 -->
+                <div class="rounded-3xl p-7 bg-gradient-to-b from-blue-50/60 to-white border border-slate-200/80 shadow-card hover:shadow-soft transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center mb-5 shadow-sm">
+                        <i data-lucide="zap" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Akses Instan 24/7</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Tidak perlu menunggu pengiriman manual. Begitu pembayaran selesai, link akses Google Drive dan template langsung tersedia otomatis kapan saja.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="rounded-3xl p-7 bg-gradient-to-b from-indigo-50/60 to-white border border-slate-200/80 shadow-card hover:shadow-soft transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center mb-5 shadow-sm">
+                        <i data-lucide="wand-2" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Mudah Diedit Tanpa Skill Desain</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Semua template kompatibel dengan akun Canva Gratis maupun aplikasi standar di laptop dan HP. Tinggal ganti teks, warna, lalu unduh.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="rounded-3xl p-7 bg-gradient-to-b from-purple-50/60 to-white border border-slate-200/80 shadow-card hover:shadow-soft transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-600 text-white flex items-center justify-center mb-5 shadow-sm">
+                        <i data-lucide="infinity" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Sekali Bayar Akses Selamanya</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Tanpa biaya langganan bulanan yang membebani. Cukup beli satu kali dan gunakan file digitalnya berulang kali untuk kebutuhan pribadi maupun bisnismu.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7B. FAQ ACCORDION SECTION -->
+    <section id="faq" class="py-16 md:py-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Pertanyaan Umum</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mt-2">
+                Sering Ditanyakan (FAQ)
+            </h2>
+            <p class="text-sm text-slate-600 mt-2">Informasi seputar cara pembelian, akses file, dan lisensi penggunaan.</p>
+        </div>
+
+        <div class="space-y-3.5" id="faq-list">
+            <!-- FAQ Item 1 -->
+            <div class="faq-item bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
+                <button onclick="toggleFaq(this)" class="w-full px-6 py-4.5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-slate-900 hover:text-indigo-600 transition-colors">
+                    <span>Bagaimana cara mendapatkan produk setelah membayar?</span>
+                    <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0"></i>
+                </button>
+                <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                    Setelah transaksi berhasil diverifikasi secara otomatis, layar konfirmasi akan langsung menampilkan tombol <strong>Instant Download</strong> berisi tautan akses template Canva, file PDF, dan folder aset digital Anda.
+                </div>
+            </div>
+
+            <!-- FAQ Item 2 -->
+            <div class="faq-item bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
+                <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-slate-900 hover:text-indigo-600 transition-colors">
+                    <span>Apakah template Canva bisa diedit menggunakan akun Canva Gratis?</span>
+                    <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0"></i>
+                </button>
+                <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                    Ya! 100% elemen, font, dan tata letak dalam template Phanix Digital dirancang menggunakan aset gratis di Canva sehingga Anda tidak wajib berlangganan Canva Pro untuk mengedit maupun mengunduhnya.
+                </div>
+            </div>
+
+            <!-- FAQ Item 3 -->
+            <div class="faq-item bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
+                <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-slate-900 hover:text-indigo-600 transition-colors">
+                    <span>Apakah produk digital ini bisa diakses lewat HP (Android / iPhone)?</span>
+                    <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0"></i>
+                </button>
+                <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                    Tentu saja. Semua template Canva, Notion Planner, maupun file PDF dan spreadsheet dapat dibuka dan diedit langsung melalui aplikasi smartphone maupun browser laptop/PC.
+                </div>
+            </div>
+
+            <!-- FAQ Item 4 -->
+            <div class="faq-item bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
+                <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-slate-900 hover:text-indigo-600 transition-colors">
+                    <span>Bagaimana alur pemesanan Jasa Website UMKM & Undangan Digital?</span>
+                    <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0"></i>
+                </button>
+                <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                    Pilih layanan yang diinginkan, selesaikan pemesanan di keranjang, lalu klik tombol <strong>Konsultasi & Kirim Detail via WhatsApp</strong>. Tim Phanix Digital akan membantu proses pengumpulan materi hingga website atau undangan digital Anda siap online.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7C. CLEAN FOOTER -->
+    <footer class="bg-white border-t border-slate-200 pt-14 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-slate-100">
+                <!-- Brand Info -->
+                <div class="md:col-span-5">
+                    <a href="#beranda" class="flex items-center gap-2.5 mb-4">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center text-white">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                            </svg>
+                        </div>
+                        <span class="font-display font-extrabold text-lg text-slate-900">
+                            PHANIX <span class="text-indigo-600">DIGITAL</span>
+                        </span>
+                    </a>
+                    <p class="text-sm text-slate-500 leading-relaxed max-w-sm mb-5">
+                        Solusi Produk Digital Praktis & Kreatif. Membantu kreator, pelajar, pencari kerja, dan pelaku UMKM berkarya lebih cepat setiap hari.
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <a href="#beranda" aria-label="Instagram" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-indigo-600 text-slate-600 hover:text-white flex items-center justify-center transition-colors">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#beranda" aria-label="YouTube" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-indigo-600 text-slate-600 hover:text-white flex items-center justify-center transition-colors">
+                            <i data-lucide="youtube" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#beranda" aria-label="Globe" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-indigo-600 text-slate-600 hover:text-white flex items-center justify-center transition-colors">
+                            <i data-lucide="globe" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="md:col-span-3">
+                    <h4 class="font-display font-bold text-sm text-slate-900 mb-4">Kategori Layanan & Produk</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-500">
+                        <li><a href="#katalog" onclick="setCategory('Jasa Digital')" class="hover:text-indigo-600 transition-colors">Jasa Website UMKM & Undangan</a></li>
+                        <li><a href="#katalog" onclick="setCategory('Template Canva')" class="hover:text-indigo-600 transition-colors">Template Canva</a></li>
+                        <li><a href="#katalog" onclick="setCategory('Desain Grafis')" class="hover:text-indigo-600 transition-colors">Kit Desain Grafis</a></li>
+                        <li><a href="#katalog" onclick="setCategory('Planner Produktivitas')" class="hover:text-indigo-600 transition-colors">Planner Produktivitas</a></li>
+                        <li><a href="#katalog" onclick="setCategory('CV & Karir')" class="hover:text-indigo-600 transition-colors">Template CV & Karir</a></li>
+                    </ul>
+                </div>
+
+                <!-- Payment Methods & Support -->
+                <div class="md:col-span-4">
+                    <h4 class="font-display font-bold text-sm text-slate-900 mb-4">Metode Pembayaran Instan</h4>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-xs font-bold text-slate-700">QRIS</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-xs font-bold text-slate-700">GoPay</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-xs font-bold text-slate-700">OVO</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-xs font-bold text-slate-700">DANA</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-xs font-bold text-slate-700">Transfer Bank</span>
+                    </div>
+                    <p class="text-xs text-slate-400">Butuh bantuan? Hubungi halo@phanixdigital.id</p>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+                <p>&copy; 2026 PHANIX DIGITAL. Hak Cipta Dilindungi.</p>
+                <div class="flex items-center gap-5">
+                    <a href="#faq" class="hover:text-slate-600">Syarat & Ketentuan</a>
+                    <a href="#faq" class="hover:text-slate-600">Lisensi Produk</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 5. PRODUCT DETAIL MODAL -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-100 animate-[fadeIn_0.2s_ease-out]">
+            <div id="modal-body">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. SHOPPING CART SLIDE-OVER DRAWER & INSTANT CHECKOUT -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div onclick="toggleCart(false)" class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs transition-opacity"></div>
+        
+        <!-- Drawer Panel -->
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col">
+            <!-- Drawer Header -->
+            <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-indigo-600"></i>
+                    <h3 class="font-display font-bold text-lg text-slate-900">Keranjang Belanja</h3>
+                </div>
+                <button onclick="toggleCart(false)" class="p-2 rounded-full hover:bg-slate-100 text-slate-500 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Drawer Body (Switches between Cart View, Payment View, and Instant Download Success) -->
+            <div id="cart-content" class="flex-1 overflow-y-auto p-6">
+                <!-- Rendered by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT APPLICATION LOGIC -->
+    <script>
+        // 1. PRODUCT & SERVICE DATA CATALOG
+        const products = [
+            {
+                id: 'jasa-website-umkm',
+                title: 'Jasa Pembuatan Website UMKM & Profil Usaha Profesional',
+                category: 'Jasa Digital',
+                isService: true,
+                price: 350000,
+                originalPrice: 650000,
+                rating: 5.0,
+                reviews: 89,
+                isBundle: false,
+                formats: ['Terima Beres', 'Mobile Friendly', 'Integrasi WhatsApp'],
+                description: 'Tingkatkan kepercayaan pelanggan dengan website profil usaha atau landing page UMKM yang modern, cepat diakses di HP, dan langsung terhubung ke tombol order WhatsApp bisnis Anda.',
+                features: [
+                    'Desain landing page modern & responsif di semua ukuran layar HP/Laptop',
+                    'Katalog produk/layanan usaha lengkap dengan tombol Chat WhatsApp langsung',
+                    'Optimasi kecepatan loading, peta lokasi Google Maps, dan tautan media sosial',
+                    'Gratis setup domain/subdomain siap pakai & revisi desain hingga sesuai'
+                ],
+                visualType: 'website-service'
+            },
+            {
+                id: 'jasa-undangan-digital',
+                title: 'Jasa Pembuatan Undangan Digital Website (Pernikahan & Acara)',
+                category: 'Jasa Digital',
+                isService: true,
+                price: 99000,
+                originalPrice: 180000,
+                rating: 4.9,
+                reviews: 215,
+                isBundle: false,
+                formats: ['Link Siap Sebar', 'RSVP & Amplop Digital', 'Musik Latar'],
+                description: 'Bagikan momen spesial pernikahan, khitanan, atau acara resmi dengan undangan website interaktif yang elegan, dilengkapi fitur nama tamu otomatis, galeri foto, dan navigasi peta.',
+                features: [
+                    'Hitung mundur (countdown) acara, galeri foto & kisah cinta/profil acara',
+                    'Fitur kirim nama tamu undangan tanpa batas (Custom Nama Tamu via Link)',
+                    'Konfirmasi kehadiran (RSVP), ucapan doa, serta fitur Amplop Digital / E-Wallet',
+                    'Pilihan musik latar romantis & integrasi langsung ke Google Maps lokasi'
+                ],
+                visualType: 'invitation-service'
+            },
+            {
+                id: 'canva-umkm-30',
+                title: 'Bundle 30+ Template Social Media Canva UMKM & Kreator',
+                category: 'Template Canva',
+                isService: false,
+                price: 49000,
+                originalPrice: 99000,
+                rating: 4.9,
+                reviews: 342,
+                isBundle: true,
+                formats: ['Canva Link', 'Panduan PDF', 'Bonus Font List'],
+                description: 'Tingkatkan tampilan feed dan story Instagram bisnis maupun personal brand Anda dengan 30+ desain estetik modern yang siap pakai dalam hitungan menit.',
+                features: [
+                    '20 Template Feed Instagram Square & Portrait (4:5)',
+                    '12 Template Instagram Story Interaktif & Promo',
+                    '100% elemen gratis (bisa diedit dengan akun Canva Free)',
+                    'Palet warna harmonis & mudah disesuaikan dengan identitas brand'
+                ],
+                visualType: 'canva'
+            },
+            {
+                id: 'planner-notion-pdf',
+                title: 'Ultimate Daily & Weekly Productivity Planner (Notion & PDF)',
+                category: 'Planner Produktivitas',
+                isService: false,
+                price: 39000,
+                originalPrice: 75000,
+                rating: 4.9,
+                reviews: 218,
+                isBundle: false,
+                formats: ['Notion Template', 'PDF Printable (A4/A5)', 'GoodNotes PDF'],
+                description: 'Sistem manajemen waktu terpadu untuk mengatur prioritas harian, target mingguan, habit tracker, dan evaluasi bulanan agar bebas dari rasa kewalahan.',
+                features: [
+                    'Dashboard Notion All-in-One (Task, Habit, & Goal Tracker)',
+                    'Versi PDF Interaktif dengan hyperlink untuk iPad/Tablet',
+                    'Versi siap cetak (Printable) ukuran A4 & A5 bersih',
+                    'Dilengkapi panduan penggunaan singkat berbahasa Indonesia'
+                ],
+                visualType: 'planner'
+            },
+            {
+                id: 'cv-ats-bundle',
+                title: 'Paket 12 Template CV ATS-Friendly & Surat Lamaran Profesional',
+                category: 'CV & Karir',
+                isService: false,
+                price: 35000,
+                originalPrice: 69000,
+                rating: 4.8,
+                reviews: 415,
+                isBundle: true,
+                formats: ['Microsoft Word (.DOCX)', 'Google Docs', 'Canva Link'],
+                description: 'Lolos seleksi sistem ATS (Applicant Tracking System) perusahaan dengan tata letak CV bersih, terstruktur, dan dilirik HRD dalam 6 detik pertama.',
+                features: [
+                    '12 Variasi Desain CV ATS-Friendly & Modern Minimalis',
+                    'Bonus Template Cover Letter / Surat Lamaran Kerja (ID & EN)',
+                    'Panduan kata kunci & tips menulis pengalaman kerja yang menjual',
+                    'Format rapi tanpa merusak margin saat diekspor ke PDF'
+                ],
+                visualType: 'cv'
+            },
+            {
+                id: 'brand-kit-minimalis',
+                title: 'Kit Desain Grafis & Elemen Brand Minimalis',
+                category: 'Desain Grafis',
+                isService: false,
+                price: 59000,
+                originalPrice: 120000,
+                rating: 4.9,
+                reviews: 164,
+                isBundle: true,
+                formats: ['Canva Link', 'PNG Transparan', 'SVG Vector'],
+                description: 'Paket lengkap identitas visual untuk membangun brand baru secara konsisten: mulai dari template logo minimalis, kartu nama, thank you card, hingga highlight cover.',
+                features: [
+                    '25+ Template Logo Minimalis & Monogram Siap Edit',
+                    'Desain Thank You Card, Packaging Label & Kartu Nama',
+                    '50+ Elemen Grafis Organik & Bentuk Abstrak (SVG & PNG)',
+                    'Panduan Brand Guideline satu halaman untuk konsistensi warna'
+                ],
+                visualType: 'brand'
+            },
+            {
+                id: 'tracker-keuangan-excel',
+                title: 'Tracker Keuangan Pribadi & Bisnis Online Otomatis',
+                category: 'Planner Produktivitas',
+                isService: false,
+                price: 45000,
+                originalPrice: 89000,
+                rating: 4.9,
+                reviews: 193,
+                isBundle: false,
+                formats: ['Google Sheets', 'Microsoft Excel (.XLSX)'],
+                description: 'Pantau arus kas masuk, pengeluaran harian, profit penjualan produk, dan target tabungan secara otomatis lewat grafik visual yang mudah dibaca.',
+                features: [
+                    'Rumus otomatis menghitung pemasukan, pengeluaran & laba bersih',
+                    'Grafik dashboard bulanan dan tahunan yang dinamis',
+                    'Bisa diakses bersama tim atau pasangan lewat Google Sheets',
+                    'Tersedia mata uang Rupiah (IDR) & contoh pengisian data'
+                ],
+                visualType: 'finance'
+            },
+            {
+                id: 'pitch-deck-modern',
+                title: 'Paket Pitch Deck & Presentasi Bisnis Modern',
+                category: 'Desain Grafis',
+                isService: false,
+                price: 65000,
+                originalPrice: 129000,
+                rating: 5.0,
+                reviews: 128,
+                isBundle: true,
+                formats: ['Canva Link', 'PowerPoint (.PPTX)', 'Google Slides'],
+                description: 'Sampaikan ide bisnis, proposal kerja sama, maupun laporan proyek dengan 40+ slide presentasi bersih, modern, dan dilengkapi infografis data.',
+                features: [
+                    '40+ Slide Unik (Profil, Masalah, Solusi, Roadmap, Pricing)',
+                    'Infografis, tabel perbandingan, dan mockup perangkat siap pakai',
+                    'Rasio layar lebar 16:9 tajam untuk proyektor maupun Zoom',
+                    'Animasi transisi halus & struktur layout yang mudah disesuaikan'
+                ],
+                visualType: 'pitch'
+            }
+        ];
+
+        // 2. APPLICATION STATE
+        let state = {
+            category: 'Semua Produk',
+            searchQuery: '',
+            cart: [], // { id, qty }
+            checkoutStep: 'cart', // 'cart' | 'payment' | 'success'
+            selectedPayment: 'QRIS (Semua E-Wallet & Mobile Banking)'
+        };
+
+        // Format Rupiah Helper
+        function formatIDR(amount) {
+            return 'Rp ' + amount.toLocaleString('id-ID');
+        }
+
+        // Custom High-Craft Product & Service Visual Mockups
+        function getProductArtwork(type) {
+            switch (type) {
+                case 'website-service':
+                    return `
+                        <div class="w-full h-full bg-gradient-to-br from-blue-700 via-indigo-700 to-violet-800 p-5 flex flex-col justify-between relative overflow-hidden">
+                            <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-white/10"></div>
+                            <div class="flex items-center justify-between z-10">
+                                <span class="px-2.5 py-1 rounded-lg bg-white/20 backdrop-blur-xs text-white text-[11px] font-bold">Jasa Website UMKM</span>
+                                <span class="px-2 py-0.5 rounded-md bg-emerald-400 text-slate-950 text-[10px] font-extrabold">Terima Beres</span>
+                            </div>
+                            <div class="bg-white rounded-xl p-3 shadow-lg my-auto z-10">
+                                <div class="flex items-center justify-between border-b border-slate-100 pb-1.5 mb-2">
+                                    <div class="flex items-center gap-1">
+                                        <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+                                        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                    </div>
+                                    <span class="text-[9px] font-semibold text-slate-400">tokoumkmu.id</span>
+                                </div>
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="space-y-1 flex-1">
+                                        <div class="h-2 w-4/5 bg-slate-800 rounded"></div>
+                                        <div class="h-1.5 w-3/5 bg-indigo-500 rounded"></div>
+                                        <div class="inline-block mt-1 px-2 py-0.5 rounded bg-emerald-500 text-white text-[8px] font-bold">Order via WA</div>
+                                    </div>
+                                    <div class="w-12 h-12 rounded-lg bg-gradient-to-tr from-indigo-100 to-purple-100 flex items-center justify-center text-indigo-600 font-display font-extrabold text-xs">
+                                        UMKM
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                case 'invitation-service':
+                    return `
+                        <div class="w-full h-full bg-gradient-to-br from-rose-100 via-purple-100 to-indigo-100 p-5 flex flex-col justify-between relative overflow-hidden">
+                            <div class="flex items-center justify-between z-10">
+                                <span class="px-2.5 py-1 rounded-lg bg-purple-600/15 text-purple-800 text-[11px] font-bold">Undangan Digital</span>
+                                <span class="text-[11px] font-bold text-rose-600">RSVP & Musik</span>
+                            </div>
+                            <div class="bg-white/95 rounded-2xl p-3.5 shadow-sm border border-purple-200/70 my-auto text-center z-10">
+                                <p class="text-[9px] uppercase tracking-widest text-purple-500 font-bold">The Wedding Of</p>
+                                <p class="font-display font-extrabold text-sm text-slate-900 mt-0.5">Raka & Nadya</p>
+                                <div class="flex items-center justify-center gap-1.5 mt-2">
+                                    <span class="px-2 py-0.5 rounded-full bg-purple-50 text-purple-700 text-[9px] font-semibold">Galeri</span>
+                                    <span class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 text-[9px] font-semibold">Maps</span>
+                                    <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[9px] font-semibold">Amplop</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                case 'canva':
+                    return `
+                        <div class="w-full h-full bg-gradient-to-br from-cyan-500 via-blue-600 to-indigo-600 p-5 flex flex-col justify-between relative overflow-hidden">
+                            <div class="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-white/10"></div>
+                            <div class="flex items-center justify-between z-10">
+                                <span class="px-2.5 py-1 rounded-lg bg-white/20 backdrop-blur-xs text-white text-[11px] font-bold">Canva Editable</span>
+                                <span class="w-8 h-8 rounded-lg bg-white text-blue-600 font-display font-extrabold text-xs flex items-center justify-center shadow-sm">Cn</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2 my-auto pt-2 z-10">
+                                <div class="bg-white/95 rounded-xl p-2 shadow-sm transform -rotate-3">
+                                    <div class="w-full h-10 rounded-lg bg-gradient-to-tr from-blue-100 to-indigo-100 mb-1.5"></div>
+                                    <div class="h-1.5 w-3/4 bg-slate-300 rounded"></div>
+                                </div>
+                                <div class="bg-white rounded-xl p-2 shadow-md transform translate-y-1">
+                                    <div class="w-full h-10 rounded-lg bg-gradient-to-tr from-purple-100 to-pink-100 mb-1.5"></div>
+                                    <div class="h-1.5 w-full bg-indigo-400 rounded"></div>
+                                </div>
+                                <div class="bg-white/95 rounded-xl p-2 shadow-sm transform rotate-3">
+                                    <div class="w-full h-10 rounded-lg bg-gradient-to-tr from-cyan-100 to-blue-100 mb-1.5"></div>
+                                    <div class="h-1.5 w-2/3 bg-slate-300 rounded"></div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                case 'planner':
+                    return `
+                        <div class="w-full h-full bg-gradient-to-br from-indigo-50 via-purple-50 to-blue-100 p-5 flex flex-col justify-between relative overflow-hidden">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded-lg bg-indigo-600/10 text-indigo-700 text-[11px] font-bold">Notion + PDF</span>
+                                <span class="text-xs font-bold text-indigo-600">2026 Edition</span>
+                            </div>
+                            <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-indigo-100/80 my-auto">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-[11px] font-bold text-slate-800">Daily Focus Checklist</span>
+                                    <span class="text-[10px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">85% Selesai</span>
+                                </div>
+                                <div class="space-y-1.5">
+                                    <div class="flex items-center gap-2 text-[11px] text-slate-600">
+                                        <span class="w-3.5 h-3.5 rounded bg-indigo-600 text-white flex items-center justify-center text-[9px]">✓</span>
+                                        <span class="line-through text-slate-400">Riset konten mingguan</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-[11px] text-slate-700 font-medium">
+                                        <span class="w-3.5 h-3.5 rounded bg-indigo-600 text-white flex items-center justify-center text-[9px]">✓</span>
+                                        <span>Desain produk digital baru</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-[11px] text-slate-500">
+                                        <span class="w-3.5 h-3.5 rounded border border-slate-300"></span>
+                                        <span>Evaluasi target bulanan</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                case 'cv':
+                    return `
+                        <div class="w-full h-full bg-gradient-to-br from-slate-800 via-indigo-950 to-slate-900 p-5 flex flex-col justify-between relative overflow-hidden">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">ATS Score 98%</span>
+                                <span class="text-[11px] text-slate-400 font-medium">DOCX • PDF</span>
+                            </div>
+                            <div class="bg-white rounded-xl p-3.5 shadow-lg my-auto flex gap-3 items-start">
+                                <div class="w-9 h-9 rounded-full bg-indigo-100 text-indigo-700 font-display font-bold text-xs flex items-center justify-center shrink-0">CV</div>
+                                <div class="flex-1 space-y-1.5">
+                                    <div class="h-2.5 w-2/3 bg-slate-800 rounded"></div>
+                                    <div class="h-1.5 w-1/2 bg-indigo-500 rounded"></div>
+                                    <div class="pt-1 space-y-1">
+                                        <div class="h-1.5 w-full bg-slate-200 rounded"></div>
+                                        <div class="h-1.5 w-5/6 bg-slate-200 rounded"></div>
+                                        <div class="h-1.5 w-4/6 bg-slate-200 rounded"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                case 'brand':
+                    return `
+                        <div class="w-full h-full bg-gradient-to-br from-purple-500 via-indigo-600 to-blue-600 p-5 flex flex-col justify-between relative overflow-hidden">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded-lg bg-white/20 text-white text-[11px] font-bold">Brand Identity Kit</span>
+                                <span class="text-[11px] text-purple-100 font-semibold">SVG + PNG</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5 my-auto">
+                                <div class="bg-white rounded-xl p-3 flex flex-col items-center justify-center text-center shadow-sm">
+                                    <div class="w-8 h-8 rounded-full bg-slate-900 text-white font-display font-bold text-xs flex items-center justify-center mb-1">P.</div>
+                                    <span class="text-[10px] font-bold text-slate-800">Logo Suite</span>
+                                </div>
+                                <div class="bg-white/95 rounded-xl p-3 flex flex-col justify-center shadow-sm">
+                                    <span class="text-[10px] font-bold text-slate-700 mb-1.5">Color Palette</span>
+                                    <div class="flex gap-1">
+                                        <span class="w-4 h-4 rounded-full bg-indigo-600"></span>
+                                        <span class="w-4 h-4 rounded-full bg-purple-400"></span>
+                                        <span class="w-4 h-4 rounded-full bg-amber-300"></span>
+                                        <span class="w-4 h-4 rounded-full bg-slate-800"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                case 'finance':
+                    return `
+                        <div class="w-full h-full bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-100 p-5 flex flex-col justify-between relative overflow-hidden">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded-lg bg-emerald-600/10 text-emerald-700 text-[11px] font-bold">Auto-Formula</span>
+                                <span class="text-[11px] font-bold text-teal-700">Sheets & Excel</span>
+                            </div>
+                            <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-emerald-100 my-auto">
+                                <div class="flex items-center justify-between mb-2">
+                                    <div>
+                                        <p class="text-[10px] text-slate-400">Net Cashflow</p>
+                                        <p class="font-display font-extrabold text-sm text-emerald-600">+Rp 12.450.000</p>
+                                    </div>
+                                    <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-bold">+24%</span>
+                                </div>
+                                <div class="flex items-end gap-1.5 h-10 pt-1">
+                                    <div class="flex-1 bg-emerald-200 rounded-t h-4"></div>
+                                    <div class="flex-1 bg-emerald-300 rounded-t h-6"></div>
+                                    <div class="flex-1 bg-emerald-400 rounded-t h-5"></div>
+                                    <div class="flex-1 bg-emerald-500 rounded-t h-8"></div>
+                                    <div class="flex-1 bg-emerald-600 rounded-t h-10"></div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                case 'pitch':
+                default:
+                    return `
+                        <div class="w-full h-full bg-gradient-to-br from-blue-600 via-indigo-700 to-purple-800 p-5 flex flex-col justify-between relative overflow-hidden">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded-lg bg-white/15 text-white text-[11px] font-bold">40+ Master Slides</span>
+                                <span class="text-[11px] text-indigo-200 font-semibold">16:9 HD</span>
+                            </div>
+                            <div class="bg-white rounded-xl p-3.5 shadow-md my-auto">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-[11px] font-extrabold text-slate-900">BUSINESS PITCH DECK</span>
+                                    <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+                                </div>
+                                <div class="grid grid-cols-3 gap-1.5">
+                                    <div class="h-10 rounded-lg bg-indigo-50 p-1.5">
+                                        <div class="w-4 h-1.5 bg-indigo-600 rounded mb-1"></div>
+                                        <div class="w-full h-1 bg-indigo-200 rounded"></div>
+                                    </div>
+                                    <div class="h-10 rounded-lg bg-purple-50 p-1.5">
+                                        <div class="w-4 h-1.5 bg-purple-600 rounded mb-1"></div>
+                                        <div class="w-full h-1 bg-purple-200 rounded"></div>
+                                    </div>
+                                    <div class="h-10 rounded-lg bg-blue-50 p-1.5">
+                                        <div class="w-4 h-1.5 bg-blue-600 rounded mb-1"></div>
+                                        <div class="w-full h-1 bg-blue-200 rounded"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+            }
+        }
+
+        // 3. RENDER PRODUCT CATALOG GRID
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const emptyState = document.getElementById('empty-state');
+            const countLabel = document.getElementById('product-count');
+            const sortBy = document.getElementById('sort-select').value;
+
+            let filtered = products.filter(p => {
+                const matchCat = state.category === 'Semua Produk' || p.category === state.category;
+                const q = state.searchQuery.toLowerCase().trim();
+                const matchSearch = !q || 
+                    p.title.toLowerCase().includes(q) || 
+                    p.category.toLowerCase().includes(q) ||
+                    p.formats.some(f => f.toLowerCase().includes(q));
+                return matchCat && matchSearch;
+            });
+
+            // Sorting
+            if (sortBy === 'price-asc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortBy === 'price-desc') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (sortBy === 'rating') {
+                filtered.sort((a, b) => b.rating - a.rating || b.reviews - a.reviews);
+            } else {
+                // Keep Jasa Digital & popular items prominent in default view
+                filtered.sort((a, b) => (b.isService === a.isService ? b.reviews - a.reviews : (b.isService ? 1 : -1)));
+            }
+
+            countLabel.textContent = `Menampilkan ${filtered.length} item`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                lucide.createIcons();
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(product => `
+                <article class="group bg-white rounded-3xl border ${product.isService ? 'border-indigo-200 ring-1 ring-indigo-500/10' : 'border-slate-200/80'} shadow-card hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden">
+                    <!-- Product Visual Preview -->
+                    <div class="relative h-48 w-full overflow-hidden cursor-pointer" onclick="openProductModal('${product.id}')">
+                        ${getProductArtwork(product.visualType)}
+                        
+                        <!-- Delivery / Service Type Badge -->
+                        ${product.isService ? `
+                            <div class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-950/90 backdrop-blur-xs text-[11px] font-bold text-white shadow-xs">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-300"></i>
+                                <span>Pengerjaan Custom / Konsultasi</span>
+                            </div>
+                        ` : `
+                            <div class="absolute bottom-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-xs text-[11px] font-bold text-slate-800 shadow-xs">
+                                <i data-lucide="download-cloud" class="w-3.5 h-3.5 text-indigo-600"></i>
+                                <span>Instant Download</span>
+                            </div>
+                        `}
+
+                        ${product.isBundle ? `
+                            <div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-amber-400 text-slate-900 text-[10px] font-extrabold uppercase tracking-wide shadow-xs">
+                                Bundle Hemat
+                            </div>
+                        ` : ''}
+                    </div>
+
+                    <!-- Card Content -->
+                    <div class="p-5 sm:p-6 flex-1 flex flex-col">
+                        <!-- Category & Rating Row -->
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2.5 py-1 rounded-lg ${product.isService ? 'bg-purple-50 text-purple-700' : 'bg-indigo-50 text-indigo-700'} text-xs font-semibold">
+                                ${product.category}
+                            </span>
+                            <div class="flex items-center gap-1 text-xs font-semibold text-slate-700">
+                                <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
+                                <span>${product.rating.toFixed(1)}</span>
+                                <span class="text-slate-400 font-normal">(${product.reviews})</span>
+                            </div>
+                        </div>
+
+                        <!-- Product Title -->
+                        <h3 onclick="openProductModal('${product.id}')" class="font-display font-bold text-base sm:text-lg text-slate-900 leading-snug mb-2 group-hover:text-indigo-600 transition-colors cursor-pointer line-clamp-2">
+                            ${product.title}
+                        </h3>
+
+                        <!-- Included Formats Pills -->
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            ${product.formats.slice(0, 2).map(fmt => `
+                                <span class="text-[11px] text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">${fmt}</span>
+                            `).join('')}
+                        </div>
+
+                        <!-- Price & Action Buttons -->
+                        <div class="mt-auto pt-4 border-t border-slate-100">
+                            <div class="flex items-baseline gap-2 mb-3.5">
+                                <span class="font-display font-extrabold text-xl text-slate-900">${formatIDR(product.price)}</span>
+                                <span class="text-xs text-slate-400 line-through">${formatIDR(product.originalPrice)}</span>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2">
+                                <button 
+                                    onclick="openProductModal('${product.id}')" 
+                                    class="px-3 py-2.5 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50 text-slate-700 hover:text-indigo-700 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5"
+                                >
+                                    <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                                    <span>Lihat Detail</span>
+                                </button>
+                                <button 
+                                    onclick="addToCart('${product.id}')" 
+                                    class="px-3 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs font-semibold shadow-xs transition-all flex items-center justify-center gap-1.5 active:scale-95"
+                                >
+                                    <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>
+                                    <span>${product.isService ? 'Pesan Jasa' : 'Tambah'}</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // 4. FILTER & SEARCH CONTROLS
+        function setCategory(categoryName) {
+            state.category = categoryName;
+
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === categoryName) {
+                    btn.className = 'cat-btn active px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-indigo-600 text-white shadow-sm';
+                } else {
+                    btn.className = 'cat-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-600 border border-slate-200 hover:border-indigo-300 hover:text-indigo-600';
+                }
+            });
+
+            renderProducts();
+        }
+
+        function resetFilters() {
+            state.searchQuery = '';
+            document.getElementById('nav-search').value = '';
+            setCategory('Semua Produk');
+        }
+
+        // Live Search Listener
+        document.getElementById('nav-search').addEventListener('input', (e) => {
+            state.searchQuery = e.target.value;
+            renderProducts();
+        });
+
+        // 5. PRODUCT DETAIL MODAL LOGIC
+        function openProductModal(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const modal = document.getElementById('product-modal');
+            const body = document.getElementById('modal-body');
+
+            body.innerHTML = `
+                <div class="relative">
+                    <!-- Top Artwork Banner -->
+                    <div class="h-56 sm:h-64 w-full relative">
+                        ${getProductArtwork(product.visualType)}
+                        <button onclick="closeProductModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-slate-800 flex items-center justify-center shadow-md transition-colors">
+                            <i data-lucide="x" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+
+                    <div class="p-6 sm:p-8">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">
+                                ${product.category}
+                            </span>
+                            <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-700">
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+                                <span>${product.rating.toFixed(1)} (${product.reviews} ulasan pembeli)</span>
+                            </div>
+                        </div>
+
+                        <h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 leading-snug mb-3">
+                            ${product.title}
+                        </h2>
+
+                        <!-- Included Formats / Service Deliverables -->
+                        <div class="mb-6">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">
+                                ${product.isService ? 'Layanan & Fitur Termasuk' : 'Format File Termasuk'}
+                            </h4>
+                            <div class="flex flex-wrap gap-2">
+                                ${product.formats.map(f => `
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">
+                                        <i data-lucide="${product.isService ? 'sparkles' : 'file-check-2'}" class="w-3.5 h-3.5 text-indigo-600"></i>
+                                        ${f}
+                                    </span>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Feature Checklist -->
+                        <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-100 mb-6">
+                            <h4 class="font-display font-bold text-sm text-slate-900 mb-3">Apa yang Kamu Dapatkan:</h4>
+                            <ul class="space-y-2.5">
+                                ${product.features.map(feat => `
+                                    <li class="flex items-start gap-2.5 text-sm text-slate-600">
+                                        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                                        <span>${feat}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+
+                        <!-- Bottom Purchase Bar -->
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-slate-100">
+                            <div>
+                                <p class="text-xs text-slate-400">
+                                    ${product.isService ? 'Pengerjaan Custom / Konsultasi Langsung' : 'Harga Sekali Bayar (Akses Selamanya)'}
+                                </p>
+                                <div class="flex items-baseline gap-2">
+                                    <span class="font-display font-extrabold text-2xl text-slate-900">${formatIDR(product.price)}</span>
+                                    <span class="text-sm text-slate-400 line-through">${formatIDR(product.originalPrice)}</span>
+                                </div>
+                            </div>
+                            <button 
+                                onclick="addToCart('${product.id}'); closeProductModal(); toggleCart(true);" 
+                                class="px-6 py-3.5 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold text-sm shadow-glow flex items-center justify-center gap-2 transition-all"
+                            >
+                                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                                <span>${product.isService ? 'Pesan Layanan Ini' : 'Tambah ke Keranjang'}</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Close modal on outside click
+        document.getElementById('product-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'product-modal') closeProductModal();
+        });
+
+        // 6. CART & INSTANT CHECKOUT LOGIC
+        function addToCart(productId) {
+            const existing = state.cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                state.cart.push({ id: productId, qty: 1 });
+            }
+            state.checkoutStep = 'cart';
+            updateCartBadge();
+            renderCart();
+            showToast('Produk ditambahkan ke keranjang!');
+        }
+
+        function updateQty(productId, delta) {
+            const idx = state.cart.findIndex(item => item.id === productId);
+            if (idx === -1) return;
+            state.cart[idx].qty += delta;
+            if (state.cart[idx].qty <= 0) {
+                state.cart.splice(idx, 1);
+            }
+            updateCartBadge();
+            renderCart();
+        }
+
+        function removeFromCart(productId) {
+            state.cart = state.cart.filter(item => item.id !== productId);
+            updateCartBadge();
+            renderCart();
+        }
+
+        function updateCartBadge() {
+            const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+            const badge = document.getElementById('cart-badge');
+            badge.textContent = totalItems;
+            badge.classList.add('scale-125');
+            setTimeout(() => badge.classList.remove('scale-125'), 200);
+        }
+
+        function toggleCart(open) {
+            const drawer = document.getElementById('cart-drawer');
+            if (open) {
+                renderCart();
+                drawer.classList.remove('hidden');
+            } else {
+                drawer.classList.add('hidden');
+            }
+        }
+
+        function getCartTotal() {
+            return state.cart.reduce((sum, item) => {
+                const prod = products.find(p => p.id === item.id);
+                return sum + (prod ? prod.price * item.qty : 0);
+            }, 0);
+        }
+
+        function openWhatsAppConsultation(serviceItems) {
+            const serviceListText = serviceItems.map((item, idx) => `${idx + 1}. ${item.title} (${formatIDR(item.price)})`).join('\n');
+            const message = `Halo Phanix Digital! Saya baru saja memesan layanan berikut dan ingin konsultasi detail pengerjaannya:\n\n${serviceListText}\n\nMohon informasi langkah selanjutnya. Terima kasih!`;
+            const encodedMsg = encodeURIComponent(message);
+            window.open(`https://wa.me/628988160715?text=${encodedMsg}`, '_blank');
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-content');
+
+            // STEP 3: CHECKOUT SUCCESS SCREEN (Supports both Instant Download & Custom Service Consultation)
+            if (state.checkoutStep === 'success') {
+                const purchasedItems = state.cart.map(item => products.find(p => p.id === item.id)).filter(Boolean);
+                const digitalProducts = purchasedItems.filter(p => !p.isService);
+                const customServices = purchasedItems.filter(p => p.isService);
+
+                container.innerHTML = `
+                    <div class="text-center py-4">
+                        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">Pesanan Terkonfirmasi</span>
+                        <h4 class="font-display font-extrabold text-xl text-slate-900 mt-3">Terima Kasih Telah Memesan!</h4>
+                        <p class="text-xs text-slate-500 mt-1 mb-6">
+                            ${customServices.length > 0 && digitalProducts.length > 0 
+                                ? 'Silakan unduh produk digital Anda dan lanjutkan konsultasi jasa via WhatsApp.'
+                                : customServices.length > 0 
+                                    ? 'Tim Phanix Digital siap membantu pengerjaan custom website atau undangan digital Anda.'
+                                    : 'Akses seumur hidup untuk produk digital Phanix Digital Anda telah aktif.'}
+                        </p>
+
+                        ${customServices.length > 0 ? `
+                            <div class="p-4 rounded-2xl bg-indigo-50/80 border border-indigo-200/80 text-left mb-5">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <i data-lucide="message-circle" class="w-4 h-4 text-indigo-600"></i>
+                                    <h5 class="font-display font-bold text-xs text-indigo-950">Konfirmasi Konsultasi Jasa Digital</h5>
+                                </div>
+                                <ul class="space-y-1 mb-3.5">
+                                    ${customServices.map(s => `
+                                        <li class="text-xs text-slate-700 font-medium">• ${s.title}</li>
+                                    `).join('')}
+                                </ul>
+                                <button id="wa-consult-btn" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm flex items-center justify-center gap-2 transition-colors">
+                                    <i data-lucide="send" class="w-4 h-4"></i>
+                                    <span>Konsultasi & Kirim Detail via WhatsApp</span>
+                                </button>
+                            </div>
+                        ` : ''}
+
+                        ${digitalProducts.length > 0 ? `
+                            <div class="space-y-3 text-left mb-6">
+                                ${digitalProducts.map(p => `
+                                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-3">
+                                        <div class="min-w-0">
+                                            <p class="font-display font-bold text-xs text-slate-900 truncate">${p.title}</p>
+                                            <p class="text-[11px] text-slate-500 mt-0.5">${p.formats.join(' • ')}</p>
+                                        </div>
+                                        <button onclick="simulateFileDownload('${p.title.replace(/'/g, "\\'")}')" class="shrink-0 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                                            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                            <span>Unduh</span>
+                                        </button>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+
+                        <button onclick="finishOrder()" class="w-full py-3 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-colors">
+                            Kembali ke Katalog
+                        </button>
+                    </div>
+                `;
+
+                if (customServices.length > 0) {
+                    const waBtn = document.getElementById('wa-consult-btn');
+                    if (waBtn) {
+                        waBtn.addEventListener('click', () => openWhatsAppConsultation(customServices));
+                    }
+                }
+
+                lucide.createIcons();
+                return;
+            }
+
+            // EMPTY CART STATE
+            if (state.cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4">
+                            <i data-lucide="shopping-bag" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-base text-slate-900">Keranjang Masih Kosong</h4>
+                        <p class="text-xs text-slate-500 max-w-xs mt-1 mb-6">Pilih produk digital atau jasa pembuatan website UMKM & undangan digital untuk memulai.</p>
+                        <button onclick="toggleCart(false)" class="px-6 py-2.5 rounded-full bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 transition-colors">
+                            Jelajahi Katalog
+                        </button>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            const total = getCartTotal();
+
+            // STEP 2: INSTANT PAYMENT SELECTION
+            if (state.checkoutStep === 'payment') {
+                container.innerHTML = `
+                    <div class="space-y-5">
+                        <button onclick="state.checkoutStep='cart'; renderCart();" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-indigo-600">
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                            <span>Kembali ke Keranjang</span>
+                        </button>
+
+                        <div>
+                            <h4 class="font-display font-bold text-base text-slate-900">Pilih Metode Pembayaran</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Pembayaran cepat & aman untuk produk instan maupun jasa custom.</p>
+                        </div>
+
+                        <div class="space-y-2.5">
+                            ${['QRIS (Semua E-Wallet & Mobile Banking)', 'GoPay / OVO / DANA', 'Transfer Virtual Account Bank'].map(method => `
+                                <label onclick="state.selectedPayment='${method}'; renderCart();" class="flex items-center justify-between p-3.5 rounded-2xl border cursor-pointer transition-all ${state.selectedPayment === method ? 'border-indigo-600 bg-indigo-50/50' : 'border-slate-200 hover:border-indigo-300'}">
+                                    <span class="text-xs sm:text-sm font-semibold text-slate-800">${method}</span>
+                                    <span class="w-4 h-4 rounded-full border flex items-center justify-center ${state.selectedPayment === method ? 'border-indigo-600' : 'border-slate-300'}">
+                                        ${state.selectedPayment === method ? '<span class="w-2 h-2 rounded-full bg-indigo-600"></span>' : ''}
+                                    </span>
+                                </label>
+                            `).join('')}
+                        </div>
+
+                        <!-- Simulated QRIS Preview Box -->
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 text-center">
+                            <p class="text-[11px] font-semibold text-slate-500 mb-2">Total Tagihan</p>
+                            <p class="font-display font-extrabold text-2xl text-indigo-600 mb-3">${formatIDR(total)}</p>
+                            <div class="w-28 h-28 mx-auto bg-white p-2 rounded-xl border border-slate-200 flex items-center justify-center mb-2">
+                                <svg class="w-full h-full text-slate-800" viewBox="0 0 36 36" fill="currentColor">
+                                    <path d="M2 2h10v10H2V2zm2 2v6h6V4H4zm2 2h2v2H6V6zm18-4h10v10H24V2zm2 2v6h6V4h-6zm2 2h2v2h-2V6zM2 24h10v10H2V24zm2 2v6h6v-6H4zm2 2h2v2H6v-2zm10-24h4v4h-4V4zm0 8h4v4h-4v-4zm-8 4h4v4H8v-4zm8 4h4v4h-4v-4zm8-4h4v4h-4v-4zm-4 8h4v4h-4v-4zm8 4h6v6h-6v-6zm-8 4h4v4h-4v-4z"/>
+                                </svg>
+                            </div>
+                            <p class="text-[11px] text-slate-400">PHANIX DIGITAL • Instant Checkout</p>
+                        </div>
+
+                        <button onclick="state.checkoutStep='success'; renderCart();" class="w-full py-3.5 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold text-sm shadow-glow transition-all">
+                            Konfirmasi Pembayaran
+                        </button>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            // STEP 1: CART ITEMS LIST (Clean pricing without promo code)
+            container.innerHTML = `
+                <div class="flex flex-col h-full justify-between gap-6">
+                    <div class="space-y-3.5">
+                        ${state.cart.map(item => {
+                            const product = products.find(p => p.id === item.id);
+                            if (!product) return '';
+                            return `
+                                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 flex gap-3.5 items-center">
+                                    <div class="w-16 h-16 rounded-xl overflow-hidden shrink-0 border border-slate-200/60">
+                                        ${getProductArtwork(product.visualType)}
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <div class="flex items-center gap-1.5 mb-0.5">
+                                            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${product.isService ? 'bg-purple-100 text-purple-700' : 'bg-indigo-100 text-indigo-700'}">
+                                                ${product.isService ? 'Jasa Custom' : 'Instant Download'}
+                                            </span>
+                                        </div>
+                                        <h5 class="font-display font-bold text-xs sm:text-sm text-slate-900 line-clamp-1">${product.title}</h5>
+                                        <p class="text-xs font-bold text-indigo-600 mt-0.5">${formatIDR(product.price)}</p>
+                                        <div class="flex items-center justify-between mt-2">
+                                            <div class="inline-flex items-center bg-white border border-slate-200 rounded-lg">
+                                                <button onclick="updateQty('${product.id}', -1)" class="px-2 py-0.5 text-xs font-bold text-slate-600 hover:text-indigo-600">-</button>
+                                                <span class="px-2 text-xs font-semibold text-slate-800">${item.qty}</span>
+                                                <button onclick="updateQty('${product.id}', 1)" class="px-2 py-0.5 text-xs font-bold text-slate-600 hover:text-indigo-600">+</button>
+                                            </div>
+                                            <button onclick="removeFromCart('${product.id}')" class="text-slate-400 hover:text-rose-500 transition-colors" title="Hapus">
+                                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <!-- Summary Footer -->
+                    <div class="border-t border-slate-200 pt-4 space-y-4">
+                        <div class="flex justify-between items-center text-base font-display font-extrabold text-slate-900">
+                            <span>Total Pembayaran</span>
+                            <span class="text-indigo-600 text-lg">${formatIDR(total)}</span>
+                        </div>
+
+                        <button onclick="state.checkoutStep='payment'; renderCart();" class="w-full py-3.5 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold text-sm shadow-glow flex items-center justify-center gap-2 transition-all">
+                            <span>Lanjut ke Pembayaran</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function simulateFileDownload(title) {
+            // Generate a real downloadable text/access receipt file so user gets tangible feedback
+            const content = `=========================================\nPHANIX DIGITAL — AKSES PRODUK DIGITAL\n=========================================\n\nProduk: ${title}\nStatus: AKTIF (Akses Seumur Hidup)\nLink Template / Folder Aset:\nhttps://phanixdigital.id/akses-instan/${Date.now()}\n\nTerima kasih telah berkembang bersama Phanix Digital!`;
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Akses-Phanix-Digital.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('File akses berhasil diunduh!');
+        }
+
+        function finishOrder() {
+            state.cart = [];
+            state.checkoutStep = 'cart';
+            updateCartBadge();
+            toggleCart(false);
+        }
+
+        // 7. UTILITIES: FAQ, MOBILE MENU & TOAST
+        function toggleFaq(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('svg');
+            const isHidden = content.classList.contains('hidden');
+            
+            // Close others
+            document.querySelectorAll('.faq-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.faq-item svg').forEach(ic => ic.classList.remove('rotate-180'));
+
+            if (isHidden) {
+                content.classList.remove('hidden');
+                if (icon) icon.classList.add('rotate-180');
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function copyPromoCode() {
+            const temp = document.createElement('textarea');
+            temp.value = 'PHANIX10';
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('Kode promo PHANIX10 disalin!');
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-2xl shadow-lg flex items-center gap-2.5 border border-slate-700/80 transition-all transform translate-y-2 opacity-0';
+            toast.innerHTML = `
+                <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 2800);
+        }
+
+        // Initialize on Load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
